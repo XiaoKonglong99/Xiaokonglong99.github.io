@@ -6,8 +6,15 @@
     <description>Recent content in 化学信息学 on 小恐龙的自留地</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 14 Nov 2026 10:40:00 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 26 Nov 2026 09:50:00 +0100</lastBuildDate>
     <atom:link href="/zh-cn/tags/%E5%8C%96%E5%AD%A6%E4%BF%A1%E6%81%AF%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>不严谨测评：让三个 AI Agent 去爬四大药监局的分子库</title>
+      <link>/zh-cn/ai-agent-benchmark/</link>
+      <pubDate>Thu, 26 Nov 2026 09:50:00 +0100</pubDate>
+      <guid>/zh-cn/ai-agent-benchmark/</guid>
+      <description>&lt;p&gt;做药物数据的人大概都懂：结构在 ChEMBL，批件在 FDA、EMA、NMPA、PMDA 各自的网站上，年份藏在 PDF 和新闻稿里，中国那栏尤其劝退。于是我做了个不太严谨的实验——同一句话丢给三个 Agent，看谁先把这张表拼出来。&lt;/p&gt;&#xA;&lt;p&gt;三个 Agent 跑在各自的 harness 里：Claude Opus 5.5 High、Gemini Neon Medium、DeepSeek V4.1 Flash Max。两轮，同一份 prompt。第一轮各自写脚本、下载、出 CSV；第二轮让它们互相审计，冲突的地方联网复核，最后给彼此打分。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>用AI 大模型繪製ChemDraw 化學結構</title>
       <link>/zh-cn/chemdraw/</link>

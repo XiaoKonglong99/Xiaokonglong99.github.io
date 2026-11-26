@@ -2,8 +2,27 @@
     xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
     xmlns:xhtml="http://www.w3.org/1999/xhtml"
     ><url>
-            <loc>/en/categories/academic/</loc><lastmod>2026-11-14T10:40:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
-            <loc>/en/categories/</loc><lastmod>2026-11-14T10:40:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
+            <loc>/en/categories/academic/</loc><lastmod>2026-11-26T09:50:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
+            <loc>/en/tags/ai/</loc><lastmod>2026-11-26T09:50:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-cn"
+                        href="/zh-cn/tags/ai/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="/en/tags/ai/"
+                    /></url><url>
+            <loc>/en/ai-agent-benchmark/</loc><lastmod>2026-11-26T09:50:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-cn"
+                        href="/zh-cn/ai-agent-benchmark/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="/en/ai-agent-benchmark/"
+                    /></url><url>
+            <loc>/en/tags/benchmark/</loc><lastmod>2026-11-26T09:50:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
+            <loc>/en/categories/</loc><lastmod>2026-11-26T09:50:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
                         rel="alternate"
                         hreflang="zh-cn"
                         href="/zh-cn/categories/"
@@ -12,17 +31,8 @@
                     hreflang="en"
                     href="/en/categories/"
                     /></url><url>
-            <loc>/en/tags/chemoinformatics/</loc><lastmod>2026-11-14T10:40:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
-            <loc>/en/chemdraw/</loc><lastmod>2026-11-14T10:40:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
-                        rel="alternate"
-                        hreflang="zh-cn"
-                        href="/zh-cn/chemdraw/"
-                        /><xhtml:link
-                    rel="alternate"
-                    hreflang="en"
-                    href="/en/chemdraw/"
-                    /></url><url>
-            <loc>/en/</loc><lastmod>2026-11-14T10:40:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
+            <loc>/en/tags/cheminformatics/</loc><lastmod>2026-11-26T09:50:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority></url><url>
+            <loc>/en/</loc><lastmod>2026-11-26T09:50:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
                         rel="alternate"
                         hreflang="zh-cn"
                         href="/zh-cn/"
@@ -31,7 +41,7 @@
                     hreflang="en"
                     href="/en/"
                     /></url><url>
-            <loc>/en/posts/</loc><lastmod>2026-11-14T10:40:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
+            <loc>/en/posts/</loc><lastmod>2026-11-26T09:50:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
                         rel="alternate"
                         hreflang="zh-cn"
                         href="/zh-cn/posts/"
@@ -40,7 +50,7 @@
                     hreflang="en"
                     href="/en/posts/"
                     /></url><url>
-            <loc>/en/tags/</loc><lastmod>2026-11-14T10:40:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
+            <loc>/en/tags/</loc><lastmod>2026-11-26T09:50:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
                         rel="alternate"
                         hreflang="zh-cn"
                         href="/zh-cn/tags/"
@@ -48,6 +58,16 @@
                     rel="alternate"
                     hreflang="en"
                     href="/en/tags/"
+                    /></url><url>
+            <loc>/en/tags/chemoinformatics/</loc><lastmod>2026-11-14T10:40:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url><url>
+            <loc>/en/chemdraw/</loc><lastmod>2026-11-14T10:40:00&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>0.9</priority><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-cn"
+                        href="/zh-cn/chemdraw/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="/en/chemdraw/"
                     /></url><url>
             <loc>/en/categories/life/</loc><lastmod>2025-10-12T17:41:00&#43;02:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>/en/tags/lifeinuppsala/</loc><lastmod>2025-10-12T17:41:00&#43;02:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
@@ -79,7 +99,6 @@
                     href="/en/advanced-modelling/"
                     /></url><url>
             <loc>/en/categories/basic-knowledge/</loc><lastmod>2025-03-28T17:52:35&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
-            <loc>/en/tags/cheminformatics/</loc><lastmod>2025-03-28T17:52:35&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>/en/tags/computational-medicinal-chemistry/</loc><lastmod>2025-03-28T17:52:35&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>/en/categories/courses-at-uppsala-university/</loc><lastmod>2025-03-28T17:52:35&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url><url>
             <loc>/en/tags/pharameutical-modelling/</loc><lastmod>2025-03-28T17:52:35&#43;01:00</lastmod><changefreq>weekly</changefreq><priority>0.5</priority><xhtml:link

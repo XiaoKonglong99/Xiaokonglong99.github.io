@@ -6,8 +6,15 @@
     <description>Recent content in Cheminformatics on Little Dinosaur&#39;s Corner</description>
     <generator>Hugo</generator>
     <language>en-US</language>
-    <lastBuildDate>Fri, 28 Mar 2025 17:52:35 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 26 Nov 2026 09:50:00 +0100</lastBuildDate>
     <atom:link href="/en/tags/cheminformatics/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>An Unrigorous Benchmark: Three AI Agents vs. Four Drug Regulators</title>
+      <link>/en/ai-agent-benchmark/</link>
+      <pubDate>Thu, 26 Nov 2026 09:50:00 +0100</pubDate>
+      <guid>/en/ai-agent-benchmark/</guid>
+      <description>&lt;p&gt;Anyone who works with drug data knows the drill: structures live in ChEMBL, approvals live on the FDA, EMA, NMPA and PMDA websites, the years hide in PDFs and press releases, and the China column is where morale goes to die. So I ran a deliberately unscientific experiment: give the same sentence to three agents and see who assembles the table first.&lt;/p&gt;&#xA;&lt;p&gt;The three agents ran in their own harnesses — Claude Opus 5.5 High, Gemini Neon Medium and DeepSeek V4.1 Flash Max — over two rounds with the same prompt. Round one: each writes a script, downloads the data and produces a CSV. Round two: they audit each other, check conflicts online, and score one another.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Advanced Molecular Modelling Applied to Drug Discovery(3FK181)，Uppsala University Exam Preparation Notes</title>
       <link>/en/advanced-modelling/</link>

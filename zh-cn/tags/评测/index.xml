@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>评测 on 小恐龙的自留地</title>
+    <link>/zh-cn/tags/%E8%AF%84%E6%B5%8B/</link>
+    <description>Recent content in 评测 on 小恐龙的自留地</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 26 Nov 2026 09:50:00 +0100</lastBuildDate>
+    <atom:link href="/zh-cn/tags/%E8%AF%84%E6%B5%8B/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>不严谨测评：让三个 AI Agent 去爬四大药监局的分子库</title>
+      <link>/zh-cn/ai-agent-benchmark/</link>
+      <pubDate>Thu, 26 Nov 2026 09:50:00 +0100</pubDate>
+      <guid>/zh-cn/ai-agent-benchmark/</guid>
+      <description>&lt;p&gt;做药物数据的人大概都懂：结构在 ChEMBL，批件在 FDA、EMA、NMPA、PMDA 各自的网站上，年份藏在 PDF 和新闻稿里，中国那栏尤其劝退。于是我做了个不太严谨的实验——同一句话丢给三个 Agent，看谁先把这张表拼出来。&lt;/p&gt;&#xA;&lt;p&gt;三个 Agent 跑在各自的 harness 里：Claude Opus 5.5 High、Gemini Neon Medium、DeepSeek V4.1 Flash Max。两轮，同一份 prompt。第一轮各自写脚本、下载、出 CSV；第二轮让它们互相审计，冲突的地方联网复核，最后给彼此打分。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

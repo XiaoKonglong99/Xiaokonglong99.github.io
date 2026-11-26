@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>不严谨测评：让三个 AI Agent 去爬四大药监局的分子库 - 小恐龙的自留地</title><meta name="Description" content="同一句 prompt，三个 Agent，四大药监局的小分子与 SMILES。结果只有 28.5% 重叠，没有一份能直接用。"><meta property="og:url" content="/zh-cn/ai-agent-benchmark/">
+  <meta property="og:site_name" content="小恐龙的自留地">
+  <meta property="og:title" content="不严谨测评：让三个 AI Agent 去爬四大药监局的分子库">
+  <meta property="og:description" content="同一句 prompt，三个 Agent，四大药监局的小分子与 SMILES。结果只有 28.5% 重叠，没有一份能直接用。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-11-26T09:50:00+01:00">
+    <meta property="article:modified_time" content="2026-11-26T09:50:00+01:00">
+    <meta property="article:tag" content="AI">
+    <meta property="article:tag" content="化学信息学">
+    <meta property="article:tag" content="评测">
+    <meta property="og:image" content="/logo.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/logo.png">
+  <meta name="twitter:title" content="不严谨测评：让三个 AI Agent 去爬四大药监局的分子库">
+  <meta name="twitter:description" content="同一句 prompt，三个 Agent，四大药监局的小分子与 SMILES。结果只有 28.5% 重叠，没有一份能直接用。">
+<meta name="application-name" content="小恐龙的自留地 | Little Dinosaur&#39;s Corner">
+<meta name="apple-mobile-web-app-title" content="小恐龙的自留地 | Little Dinosaur&#39;s Corner"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="/zh-cn/ai-agent-benchmark/" /><link rel="prev" href="/zh-cn/chemdraw/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="/lib/fontawesome-free/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/lib/animate/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/animate/animate.min.css"></noscript><script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "不严谨测评：让三个 AI Agent 去爬四大药监局的分子库",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "\/zh-cn\/ai-agent-benchmark\/"
+        },"genre": "posts","keywords": "AI, 化学信息学, 评测","wordcount":  334 ,
+        "url": "\/zh-cn\/ai-agent-benchmark\/","datePublished": "2026-11-26T09:50:00+01:00","dateModified": "2026-11-26T09:50:00+01:00","publisher": {
+            "@type": "Organization",
+            "name": ""},"author": {
+                "@type": "Person",
+                "name": "小恐龙 | Little Dinosaur"
+            },"description": "同一句 prompt，三个 Agent，四大药监局的小分子与 SMILES。结果只有 28.5% 重叠，没有一份能直接用。"
+    }
+    </script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script type="text/javascript">(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/zh-cn/" title="小恐龙的自留地"><img
+        class="lazyload logo"
+        src="/svg/loading.min.svg"
+        data-src="/img/logo.png"
+        data-srcset="/img/logo.png, /img/logo.png 1.5x, /img/logo.png 2x"
+        data-sizes="auto"
+        alt="/img/logo.png"
+        title="/img/logo.png" /></a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/zh-cn/posts/"> 文章 </a><a class="menu-item" href="/zh-cn/tags/"> 标签 </a><a class="menu-item" href="/zh-cn/categories/"> 分类 </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-desktop">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
+                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
+                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-desktop">
+                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </span><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                    <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+                </a><a href="javascript:void(0);" class="menu-item language" title="选择语言">
+                    <i class="fa-sharp-duotone fa-solid fa-language"></i>                    
+                    <select class="language-select" id="language-select-desktop" onchange="location = this.value;"><option value="/zh-cn/ai-agent-benchmark/" selected>🇨🇳 简体中文</option><option value="/en/ai-agent-benchmark/">🇬🇧 English</option></select>
+                </a></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/zh-cn/" title="小恐龙的自留地"><img
+        class="lazyload logo"
+        src="/svg/loading.min.svg"
+        data-src="/img/logo.png"
+        data-srcset="/img/logo.png, /img/logo.png 1.5x, /img/logo.png 2x"
+        data-sizes="auto"
+        alt="/img/logo.png"
+        title="/img/logo.png" /></a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <div class="search mobile" id="search-mobile">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-mobile">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
+                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
+                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-mobile">
+                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
+                        取消
+                    </a>
+                </div><a class="menu-item" href="/zh-cn/posts/" title="">文章</a><a class="menu-item" href="/zh-cn/tags/" title="">标签</a><a class="menu-item" href="/zh-cn/categories/" title="">分类</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+            </a><a href="javascript:void(0);" class="menu-item" title="选择语言">
+                    <i class="fa fa-globe fa-fw" aria-hidden="true"></i>
+                    <select class="language-select" onchange="location = this.value;"><option value="/zh-cn/ai-agent-benchmark/" selected>🇨🇳 简体中文</option><option value="/en/ai-agent-benchmark/">🇬🇧 English</option></select>
+                </a></div>
+    </div>
+</header><div class="search-dropdown desktop">
+        <div id="search-dropdown-desktop"></div>
+    </div>
+    <div class="search-dropdown mobile">
+        <div id="search-dropdown-mobile"></div>
+    </div><main class="main">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">不严谨测评：让三个 AI Agent 去爬四大药监局的分子库</h1><div class="post-meta">
+            <div class="post-meta-line"><span class="post-author"><a href="/zh-cn/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>小恐龙 | Little Dinosaur</a></span>&nbsp;<span class="post-category">收录于 <a href="/zh-cn/categories/%E5%AD%A6%E6%9C%AF/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>学术</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2026-11-26">2026-11-26</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 334 字&nbsp;
+                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 2 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static"  data-kept="true">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents"></nav></div>
+            </div><div class="content" id="content"><p>做药物数据的人大概都懂：结构在 ChEMBL，批件在 FDA、EMA、NMPA、PMDA 各自的网站上，年份藏在 PDF 和新闻稿里，中国那栏尤其劝退。于是我做了个不太严谨的实验——同一句话丢给三个 Agent，看谁先把这张表拼出来。</p>
+<p>三个 Agent 跑在各自的 harness 里：Claude Opus 5.5 High、Gemini Neon Medium、DeepSeek V4.1 Flash Max。两轮，同一份 prompt。第一轮各自写脚本、下载、出 CSV；第二轮让它们互相审计，冲突的地方联网复核，最后给彼此打分。</p>
+<p><strong>第一轮 prompt</strong>（原文照录，拼写没改）：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Please write a script and help me collect small-molecule drug (exlculde protein, RNA...)and their SMILES structure approved or in clinical trail by FDA (US), EMA (EU), NMPA (CHina), PMDA (Japan). Give me both the code and the csv file like:
+</span></span><span class="line"><span class="cl">Name.   SMILES    FDA   EMA     NMPA    PMDA
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">If a molecule was approved by more than one agency, make it one col and leave the  unapproved stage, approve for approve year. For example ,if Mole 1 approved by FDA in 2019, in stage 1 in EMA and stage 2 in NMPA but no recored in PDMA. like:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Name.   SMILES    FDA   EMA     NMPA    PMDA
+</span></span><span class="line"><span class="cl">Mole1.   CCCCCCXX.   2019.  Stage 1    stage 2 NA
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>第二轮</strong>：在原 prompt 后面追加了这句：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">And here are the results provided by three AI agents. Please cross check the results provided by them, and double check if there is anything difference. If there is any, double check it online and give me the final version. Finally, give me the comments on who performed the best who performed the worst.
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>结果先看表：</p>
+<table>
+  <thead>
+      <tr>
+          <th>指标</th>
+          <th>Claude</th>
+          <th>Gemini</th>
+          <th>DeepSeek</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>耗时</td>
+          <td>~35 min</td>
+          <td>23.5 min</td>
+          <td>~39.5 min</td>
+      </tr>
+      <tr>
+          <td>Token</td>
+          <td>165k 上下文</td>
+          <td>194k 新增 / 2.43M 含缓存</td>
+          <td>358k 新增 / 60.3M 含缓存</td>
+      </tr>
+      <tr>
+          <td>条目</td>
+          <td>5,607</td>
+          <td>4,997</td>
+          <td>2,633</td>
+      </tr>
+      <tr>
+          <td>一句话</td>
+          <td>结构最干净</td>
+          <td>最快最听话</td>
+          <td>中国数据最多</td>
+      </tr>
+  </tbody>
+</table>
+<figure><a class="lightgallery" href="/img/AIBenchmark/1.jpg" title="三个 AI Agent 在耗时、Token、覆盖量、准确率和 NMPA 数据上的成绩单，右侧是 28.5% 的三方重叠" data-thumbnail="/img/AIBenchmark/1.jpg" data-sub-html="<h2>成绩单：耗时、Token、覆盖、准确率与 NMPA 数据</h2>">
+        <img
+            class="lazyload"
+            src="/svg/loading.min.svg"
+            data-src="/img/AIBenchmark/1.jpg"
+            data-srcset="/img/AIBenchmark/1.jpg, /img/AIBenchmark/1.jpg 1.5x, /img/AIBenchmark/1.jpg 2x"
+            data-sizes="auto"
+            alt="三个 AI Agent 在耗时、Token、覆盖量、准确率和 NMPA 数据上的成绩单，右侧是 28.5% 的三方重叠" />
+    </a><figcaption class="image-caption">成绩单：耗时、Token、覆盖、准确率与 NMPA 数据</figcaption>
+    </figure>
+<p>三家都跑完了，但“跑完”和“跑对”是两回事。把三份合起来去重，一共 6,419 个分子名，三份都有的只有 1,828 个，28.5%。Claude 和 Gemini 的 SMILES 几乎完全一样（共享 4,832 个），因为都锚在 ChEMBL；DeepSeek 走的是另一条路。</p>
+<p>第二轮最有意思：三个 Agent 各自独立审计，给出的排名居然完全一致——Claude 第一，Gemini 第二，DeepSeek 垫底。</p>
+<p>Claude 赢在结构和日本数据：SMILES 最规范，PMDA 首次批准年份抽样里几乎全对（imatinib 2001，Gemini 写成 2012），也是唯一认真写 README 交代局限的。硬伤是中国：NMPA 只有 36 条，基本等于放弃；EMA 还把 CHMP 意见日期当成了 EC 批准日期，2025–2026 的新药会早一年。</p>
+<p>Gemini 最快、最守格式，CSV 字段和 Stage 写法完全照 prompt，几个 2025–2026 新药的 EMA 批准日期比 Claude 准。但它把 ClinicalTrials.gov 的 Phase 4 直接翻译成“已批准”，ataluren、arzoxifene 这种在美国没批过的也进了 FDA 栏；还会把母药年份套到酯类前药上，tenofovir alafenamide 写成 2001（实际 2015）。</p>
+<p>DeepSeek 最慢，60.3M token 里绝大部分是缓存重读；更糟的是完全没交“仅在研”的分子，混进了 siRNA 和蛋白，SMILES 也有错。但它干了件别人没干的事：挖出 1,563 条 NMPA 记录。可惜 59% 落在 1998–2002，33.7% 正好是 2002——那是中国药品再注册、换发文号的年份，不是首次批准。拿来判断“批没批”可以，拿来判断“哪年批”会错得很有规律。</p>
+<p>所以这次实验的结论不是“谁最强”，而是：没有一份能直接用。三个 Agent 出错的方式几乎不重叠，这反而是好事——它们互相成了对方的校验集。真正跑通的流程是：各自出表 → 拿重叠率当置信度 → 冲突处联网核验 → 再用规则清洗（盐型和母体合并、前药不继承母药年份、Phase 4 不算批准、再注册年份剔除）。三份合完是 6,000 出头的分子库，比任何单份都靠谱。</p>
+<p>当然，这只是一轮、一个 prompt、没有 ground truth 的玩具实验，三家的 token 口径也不一样，别当 benchmark 论文看。图就是这次的成绩单。</p></div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2026-11-26</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"><span>
+                            <a class="link-to-markdown" href="/zh-cn/ai-agent-benchmark/index.md" target="_blank">阅读原始文档</a>
+                        </span></div>
+            <div class="post-info-share">
+                <span><a href="javascript:void(0);" title="分享到 Twitter" data-sharer="twitter" data-url="/zh-cn/ai-agent-benchmark/" data-title="不严谨测评：让三个 AI Agent 去爬四大药监局的分子库" data-hashtags="AI,化学信息学,评测"><i class="fab fa-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="/zh-cn/ai-agent-benchmark/" data-hashtag="AI"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Linkedin" data-sharer="linkedin" data-url="/zh-cn/ai-agent-benchmark/"><i class="fab fa-linkedin fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 WhatsApp" data-sharer="whatsapp" data-url="/zh-cn/ai-agent-benchmark/" data-title="不严谨测评：让三个 AI Agent 去爬四大药监局的分子库" data-web><i class="fab fa-whatsapp fa-fw" aria-hidden="true"></i></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><i class="fas fa-tags fa-fw" aria-hidden="true"></i>&nbsp;<a href="/zh-cn/tags/ai/">AI</a>,&nbsp;<a href="/zh-cn/tags/%E5%8C%96%E5%AD%A6%E4%BF%A1%E6%81%AF%E5%AD%A6/">化学信息学</a>,&nbsp;<a href="/zh-cn/tags/%E8%AF%84%E6%B5%8B/">评测</a></section>
+        <section>
+            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/zh-cn/">主页</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/zh-cn/chemdraw/" class="prev" rel="prev" title="用AI 大模型繪製ChemDraw 化學結構"><i class="fas fa-angle-left fa-fw" aria-hidden="true"></i>用AI 大模型繪製ChemDraw 化學結構</a></div>
+</div>
+</article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.158.0">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 0.2.11"><i class="far fa-kiss-wink-heart fa-fw" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/zh-cn/" target="_blank">小恐龙 | Little Dinosaur</a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up fa-fw" aria-hidden="true"></i>
+            </a><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment fa-fw" aria-hidden="true"></i>
+            </a>
+        </div><link rel="stylesheet" href="/lib/katex/katex.min.css"><link rel="stylesheet" href="/lib/cookieconsent/cookieconsent.min.css"><script type="text/javascript" src="/lib/autocomplete/autocomplete.min.js"></script><script type="text/javascript" src="/lib/lunr/lunr.min.js"></script><script type="text/javascript" src="/lib/lunr/lunr.stemmer.support.min.js"></script><script type="text/javascript" src="/lib/lunr/lunr.zh.min.js"></script><script type="text/javascript" src="/lib/lazysizes/lazysizes.min.js"></script><script type="text/javascript" src="/lib/clipboard/clipboard.min.js"></script><script type="text/javascript" src="/lib/sharer/sharer.min.js"></script><script type="text/javascript" src="/lib/katex/katex.min.js"></script><script type="text/javascript" src="/lib/katex/contrib/auto-render.min.js"></script><script type="text/javascript" src="/lib/katex/contrib/copy-tex.min.js"></script><script type="text/javascript" src="/lib/katex/contrib/mhchem.min.js"></script><script type="text/javascript" src="/lib/cookieconsent/cookieconsent.min.js"></script><script type="text/javascript">window.config={"code":{"copyTitle":"复制到剪贴板","maxShownLines":50},"comment":{},"cookieconsent":{"content":{"dismiss":"同意","link":"了解更多","message":"本网站使用 Cookies 来改善您的浏览体验."},"enable":true,"palette":{"button":{"background":"#f0f0f0"},"popup":{"background":"#1aa3ff"}},"theme":"edgeless"},"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"search":{"highlightTag":"em","lunrIndexURL":"/zh-cn/index.json","lunrLanguageCode":"zh","lunrSegmentitURL":"/lib/lunr/lunr.segmentit.js","maxResultLength":10,"noResultsFound":"没有找到结果","snippetLength":50,"type":"lunr"}};</script><script type="text/javascript" src="/js/theme.min.js"></script></body>
+</html>

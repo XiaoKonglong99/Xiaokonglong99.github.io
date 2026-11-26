@@ -6,8 +6,15 @@
     <description>Recent content in Academic on Little Dinosaur&#39;s Corner</description>
     <generator>Hugo</generator>
     <language>en-US</language>
-    <lastBuildDate>Sat, 14 Nov 2026 10:40:00 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 26 Nov 2026 09:50:00 +0100</lastBuildDate>
     <atom:link href="/en/categories/academic/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>An Unrigorous Benchmark: Three AI Agents vs. Four Drug Regulators</title>
+      <link>/en/ai-agent-benchmark/</link>
+      <pubDate>Thu, 26 Nov 2026 09:50:00 +0100</pubDate>
+      <guid>/en/ai-agent-benchmark/</guid>
+      <description>&lt;p&gt;Anyone who works with drug data knows the drill: structures live in ChEMBL, approvals live on the FDA, EMA, NMPA and PMDA websites, the years hide in PDFs and press releases, and the China column is where morale goes to die. So I ran a deliberately unscientific experiment: give the same sentence to three agents and see who assembles the table first.&lt;/p&gt;&#xA;&lt;p&gt;The three agents ran in their own harnesses — Claude Opus 5.5 High, Gemini Neon Medium and DeepSeek V4.1 Flash Max — over two rounds with the same prompt. Round one: each writes a script, downloads the data and produces a CSV. Round two: they audit each other, check conflicts online, and score one another.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Drawing ChemDraw Chemical Structures with AI LLMs</title>
       <link>/en/chemdraw/</link>
